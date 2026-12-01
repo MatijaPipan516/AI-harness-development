@@ -1,0 +1,17 @@
+# Secrets and keys: never commit
+*.p8
+*.pem
+*.key
+.env
+.env.*
+connections.toml
+config.toml
+keys/
+
+# Local and generated files
+out/
+*.log
+.venv/
+__pycache__/
+.DS_Store
+Thumbs.db
