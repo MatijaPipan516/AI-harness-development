@@ -7,7 +7,7 @@ Building a complete AI agent harness in Snowflake CoWork, step by step, and turn
 
 ## Charter (step 1)
 
-Items marked *(proposed)* are not agreed yet.
+Agreed and settled on 1 December 2026.
 
 | Item | Content |
 |---|---|
@@ -21,9 +21,9 @@ Items marked *(proposed)* are not agreed yet.
 | Environment | A separate Snowflake sandbox account. No customer data. |
 | Access | Set up with the RBAC button skill before step 2: DCM-managed roles and warehouses, and Claude's read-only connection. Harness grants are added through the RBAC change routine (step 6). |
 | Working pattern | Claude prepares files and SQL; Matija reviews, runs the SQL and commits; Claude checks the result through the read connection and helps debug. A read and write connection for Claude is planned for later. |
-| Risk level | *(proposed)* Low: sandbox only, no production systems, no customer data. |
+| Risk level | Low: sandbox only, no production systems, no customer data. |
 | In scope | All twelve harness steps for CoWork; the files that define each part; tests in the sandbox. |
-| Out of scope | *(proposed)* Production deployment; customer data; choosing the business use case before the method is defined. |
+| Out of scope | Production deployment; customer data; choosing the business use case before the method is defined. |
 | Done when | All twelve steps are settled, the harness is deployed in the sandbox and passes its checks, and the lessons are added to the methodology. |
 
 ## Repository layout
