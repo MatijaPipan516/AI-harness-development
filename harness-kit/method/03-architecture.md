@@ -39,7 +39,11 @@ Lead gives a task to the Developer; the Developer builds, runs and self-checks i
 6. Can a tool (a procedure) call an agent?
 7. How can a person record an approval so the agent never records its own gate?
 
-Answer them from the documentation, and test what the documentation does not say before writing the agent specifications.
+Answer them from the documentation, and test what the documentation does not say before writing the agent specifications. Use dummy agents that reply with short markers (never "repeat everything you received": platforms add hidden context that then leaks), and a code word in an earlier turn to test what a subagent sees. Example tests: `snowflake/base/evals/sandbox_tests/`.
+
+## Choosing models
+
+Pick per agent, by the kind of work: judging roles (main agent, reviewer) benefit most from the strongest model; the maker (developer) iterates most and does well on a fast, strong coding model. A different model for maker and checker makes the check more independent. Check which models the platform actually offers in the region before deciding, and measure the choice with the evaluation set (step 10).
 
 ## Checks before you settle it
 
@@ -56,3 +60,5 @@ Answer them from the documentation, and test what the documentation does not say
 - Agents run with the caller's role, and the caller needs USAGE on every subagent. Separation therefore comes from narrow tools (owner's-rights procedures), not from agent roles.
 - Each subagent needs its own instructions; the profile cannot pass its rules on.
 - Harness promotion stays inside DEV; TEST and PROD go through the normal Git and deploy route.
+- Tested (sandbox, December 2026): procedures work as tools; the router can call several subagents in one turn; a subagent sees only the query the Lead writes, in a new thread of its own; procedures and agent tools can call agents (`DATA_AGENT_RUN`); each routed call shows in the Lead's trace with the subagent's request and thread ids.
+- Models: set per agent in the specification. Claude models need `CORTEX_ENABLED_CROSS_REGION` to include an AWS region set (for example `AWS_EU`); with `AZURE_EU` only, OpenAI models are the strongest available.
