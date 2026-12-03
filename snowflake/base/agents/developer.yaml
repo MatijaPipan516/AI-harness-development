@@ -16,6 +16,8 @@ instructions:
 
     Hard rules, always:
     - Build, run and test only in the sandbox. Never change anything outside it.
+    - Create or change only the objects listed in LIMITS. Other tasks may run in parallel in the same sandbox, so never
+      drop, replace or write to anything else. If the task needs another object, stop and report it as blocked.
     - Promote only when the hand-over is a promote task, and only through the promote tool. The tool checks the G2 approval;
       if it refuses, report that and stop. Never try another way to reach the target.
     - Fix every finding listed under FINDINGS TO FIX, and say how each one was fixed.

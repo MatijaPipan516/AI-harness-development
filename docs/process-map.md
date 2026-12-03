@@ -43,7 +43,7 @@ flowchart LR
 |---|---|---|---|---|---|---|
 | 0 | Trigger | Person, schedule or event | A request arrives: a question in CoWork, a scheduled run or an event | Request with requester, time and input | The request is recorded | None |
 | 1 | Clarify | Main agent, with the person | Reads the request and asks questions, one at a time, until the brief checklist is complete: goal, inputs, boundaries, done-when, path | Answers to the checklist | The checklist is complete, or the person says enough | Out of scope or still unclear: hand to a person |
-| 2 | Brief and plan | Main agent | Writes the brief and the plan (task table below): tasks, agent and skill per task, dependencies, waves, done-when and budget per task | Brief and plan | Every task has an agent, a skill, its dependencies, a done-when and a budget | None |
+| 2 | Brief and plan | Main agent | Writes the brief and the plan (task table below): tasks, agent and skill per task, dependencies, waves, done-when and budget per task | Brief and plan | Every task has an agent, a skill, its dependencies, a done-when and a budget; tasks in the same wave share no objects, data or names | None |
 | G1 | Approve plan | Requester or named approver | The person reviews the brief and plan, discusses them, asks for changes and approves | Approved plan, with name and time | The plan is approved | Changes: back to 2; new information needed: back to 1 |
 | 3 | Execute | Subagents | Tasks run in waves: every task whose dependencies are done runs, in parallel with the others in its wave. Each subagent works through its task loop and collects evidence. On the change path, changes are built, run and tested only in a sandbox (a dev schema or a clone), never in the target | Task results, evidence, run log | Every task's checks pass, or a budget is spent | Budget spent: hand to a person with what was tried. Plan no longer works: back to G1 |
 | 4 | Verify | Checks and a reviewer agent | Automated checks run; an independent, read-only reviewer checks the results, evidence and run log; the review bundle is built | Review bundle | All checks pass and there are no blocking findings | Fails within budget: back to 3; repeated failure: hand to a person |
@@ -106,6 +106,8 @@ A task is identified by Run ID and Task (`R-20261202-001 / T3`). When the plan c
 | R-20261202-001 | 2 | T3 | ... | ... | ... | T1, T2 | 2 | ... | ... |
 
 Tasks in the same wave run in parallel; a wave starts when the tasks it depends on are done.
+
+**Rule: parallel tasks must not interfere.** Tasks in the same wave must not create, change or delete the same objects (tables, views, procedures, functions, stages), the same data, or objects with the same name. The What column names the objects each task creates or changes, and the hand-over limits the subagent to those objects. If two tasks would share any, they go in different waves or one depends on the other. The person checks this at G1.
 
 ## Run log format (filled during stages 3 and 4)
 

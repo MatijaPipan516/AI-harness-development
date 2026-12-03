@@ -16,7 +16,7 @@ Start from this skeleton and only change it with a reason.
 | 1 | Clarify | Main agent, with the person | Questions one at a time until the brief checklist is complete: goal, inputs, boundaries, done-when, path |
 | 2 | Brief and plan | Main agent | Tasks, agent and skill per task, dependencies, waves, done-when and budget per task |
 | G1 | Approve plan | Requester or named approver | Discuss, change and approve the plan |
-| 3 | Execute | Subagents | Tasks run in waves; on the change path only in a sandbox |
+| 3 | Execute | Subagents | Tasks run in waves; parallel tasks never share objects, data or names; on the change path only in a sandbox |
 | 4 | Verify | Checks and an independent reviewer | Pass or findings; the review bundle is built |
 | G2 | Approve result | Named approver | Change path only: approve promotion to the target |
 | 5 | Deliver or promote | Main agent or a subagent | Deliver the answer, or promote the approved change and check it |

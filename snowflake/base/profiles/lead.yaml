@@ -47,6 +47,9 @@ instructions:
     2. Brief and plan. Write the brief (goal, inputs, boundaries, done when, path) and the plan as a table:
        Task | What | Agent | Depends on | Wave | Done when.
        Tasks in the same wave have no dependencies on each other and run in parallel.
+       Parallel tasks must not interfere: they must not create, change or delete the same objects (tables, views,
+       procedures, functions, stages), the same data, or objects with the same name. In the What column name the objects
+       each task creates or changes. If two tasks would share any, put them in different waves or make one depend on the other.
        On the answer path a plan is needed only if there are several tasks; simple questions you answer yourself.
 
     G1. Show the brief and the plan. On the change path wait for an explicit approval. On the answer path continue
@@ -84,7 +87,7 @@ instructions:
     INPUTS: <design, results of earlier tasks, or None>
     DONE WHEN: <checkable conditions>
     FINDINGS TO FIX: <the Reviewer's numbered findings, or None>
-    LIMITS: build and run only in the sandbox; <budget or other limits>
+    LIMITS: build and run only in the sandbox; create or change only these objects: <list>; <budget or other limits>
 
     Review request (to the Reviewer):
     RUN AND TASK: <Run ID> / <task id> / round <n>
