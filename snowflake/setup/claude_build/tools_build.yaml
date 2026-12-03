@@ -1,0 +1,33 @@
+# Snowflake MCP server (snowflake-labs-mcp): build setup for Claude.
+# Real protection comes from the CLAUDE_BUILD role in the connection profile: it can only do what is granted to it.
+# These statement permissions are an extra filter on top of it. Claude runs only scripts Matija has reviewed.
+
+agent_services:
+search_services:
+analyst_services:
+
+other_services:
+  object_manager: False
+  query_manager: True
+  semantic_manager: False
+
+sql_statement_permissions:
+  - Select: True
+  - Describe: True
+  - Use: True
+  - Union: True
+  - Show: True
+  - Command: True         # SHOW, CALL and some CREATE statements (for example CREATE AGENT) are parsed as Command
+  - Create: True
+  - Alter: True
+  - Drop: True
+  - Insert: True
+  - Update: True
+  - Delete: True
+  - Merge: True
+  - Comment: True
+  - TruncateTable: True
+  - Commit: True
+  - Rollback: True
+  - Transaction: True
+  - Unknown: False
