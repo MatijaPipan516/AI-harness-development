@@ -22,7 +22,7 @@ Status: draft | settled on <date>. Based on the default architecture in `harness
 | Lead | <...> | <...> | <...> | <...> | <...> |
 | Developer | <...> | <...> | <...> | <...> | <...> |
 | Reviewer | <...> | <...> | <...> | <...> | <...> |
-| Analyst | <...> | <...> | <...> | <...> | <...> |
+| Analyst (optional) | <...> | <...> | <...> | <...> | <...> |
 | Promote tool | <...> | <...> | <...> | <...> | <...> |
 | <use-case worker> | <...> | <...> | <...> | <...> | <...> |
 
@@ -31,7 +31,7 @@ Status: draft | settled on <date>. Based on the default architecture in `harness
 ```mermaid
 flowchart TB
   P([Person]) <--> L[Lead]
-  L --> A[Analyst]
+  L -.-> A[Analyst, optional]
   L --> D[Developer]
   L --> R[Reviewer]
   D --> SB[(Sandbox)]

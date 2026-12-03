@@ -4,8 +4,8 @@ Everything in this folder is deployed to Snowflake, by Claude or by CoCo, from t
 
 The harness has two layers:
 
-- **Base harness** (`base/`): the same in every deployment. The Lead (CoWork profile), the Developer, Reviewer and Analyst subagents, the promote tool, the run tables and the gate rules.
-- **Use-case packs** (`use-cases/<name>/`): added per project. Specialised workers, domain skills, tools and data, the `[use case]` values and the evaluation cases.
+- **Base harness** (`base/`): the same in every deployment. The Lead (CoWork profile, which also analyses and designs), the Developer and Reviewer subagents, the promote tool, the run tables and the gate rules.
+- **Use-case packs** (`use-cases/<name>/`): added per project. Specialised workers (for example an Analyst), domain skills, tools and data, the `[use case]` values and the evaluation cases.
 
 | Folder | What it holds | Step |
 |---|---|---|

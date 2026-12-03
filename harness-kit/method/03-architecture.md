@@ -10,18 +10,20 @@ Start from this base harness. It covers the generic process from step 2.
 
 | Agent | Job | Used on | Can change things? |
 |---|---|---|---|
-| Lead (main agent) | Clarify, brief and plan, present the gates, route tasks, run the developer and reviewer loop, record the run | Every run; answers simple questions itself | No; only the run records |
+| Lead (main agent) | Clarify; check the data and advise; design with the person; brief and plan; present the gates; route tasks; run the developer and reviewer loop; record the run | Every run; does the answer-path work itself | No; read-only tools, only writes the run records |
 | Developer (worker slot) | Build, run and self-check in a sandbox; fix findings; promote after G2 through the promote tool | Change path | Sandbox only |
 | Reviewer | Independent, read-only testing: pass or findings; builds the review bundle | Change path; answer path if the use case requires | No |
-| Analyst (worker slot) | Answer-path work: queries, analysis, drafts | Answer path, when needed | No |
+| Analyst (optional, use-case worker) | Heavy or parallel analysis tasks, or one per data domain | Both paths, when the plan hands it a task | No |
 | Promote tool | Code, not an agent: checks the G2 approval and the approved script, then promotes and post-checks | Change path, after G2 | Yes, only after G2 |
 
 Principles behind it:
 
-- **One main agent.** It owns the process and the conversation with the person; subagents each do one kind of work.
+- **One main agent that also analyses.** It owns the process and the conversation with the person, and does the analysis and design work itself, so data checks during clarification need no extra hop. Design skills load only when needed.
+- **Split analysis out only when it grows.** Add an Analyst (or one per data domain) when the main agent carries too many data tools, or when a domain needs its own owner.
 - **Maker and checker are different agents.** The Reviewer never builds; the Developer never approves.
 - **The risky action is code.** Whatever writes to the target checks the gate itself, so an agent cannot skip G2 even by mistake.
-- **Worker slots are for the use case.** A use case specialises Developer and Analyst or adds workers; Lead, Reviewer and the promote tool stay the same.
+- **Worker slots are for the use case.** A use case specialises the Developer or adds workers such as Analysts; Lead, Reviewer and the promote tool stay the same.
+- **Design first, then build.** Designing something new (for example a data model) is an answer-path run with the main agent; building it is a separate change-path run with the agreed design as input.
 
 ## The developer and reviewer loop
 
@@ -48,6 +50,7 @@ Answer them from the documentation, and test what the documentation does not say
 
 ## Snowflake CoWork notes
 
+- Snowflake's design guidance starts with a flat profile (tools on the profile itself) and moves to domain subagents when the profile grows past a few dozen semantic views or a domain needs its own owner; cost grows with the number of tools one agent carries.
 - The Lead is a CoWork profile: a Cortex Agent with an `agent_router` tool. Subagents are standalone Cortex Agents created beforehand and listed under `tool_resources` with a full name and a description; the router uses the descriptions to choose.
 - Routing is one level deep: subagents cannot call each other, so the developer and reviewer loop runs through the Lead.
 - Agents run with the caller's role, and the caller needs USAGE on every subagent. Separation therefore comes from narrow tools (owner's-rights procedures), not from agent roles.
