@@ -1,10 +1,10 @@
 # Process map (step 2)
 
-Status: draft for review, revision 4 (2 December 2026). Generic: the skeleton every CoWork harness follows, whatever the use case. Parts marked **[use case]** are filled in when the use case is chosen.
+Status: draft for review, revision 5 (2 December 2026). Generic: the skeleton every CoWork harness follows, whatever the use case. Parts marked **[use case]** are filled in when the use case is chosen.
 
 ## The idea in one paragraph
 
-A request comes in. The main agent asks questions until it understands the request, then writes a brief and a plan: which tasks, which agent and skill for each, what depends on what, and the budget. A person reviews the plan, talks it through and approves it (gate G1). The subagents carry out the tasks, in parallel where the plan allows, and every step goes into the run log. The results are checked independently. An answer is delivered directly. A change is only prepared until a person approves the result (gate G2); then it is applied and checked. Every run is recorded; problems become improvement candidates that the harness owner reviews in batches (gate G3). At any point the person can cancel, and the work goes to a person when it is out of scope, information is missing or a budget is spent.
+A request comes in. The main agent asks questions until it understands the request, then writes a brief and a plan: which tasks, which agent and skill for each, what depends on what, and the budget. A person reviews the plan, talks it through and approves it (gate G1). The subagents carry out the tasks, in parallel where the plan allows, and every step goes into the run log. The results are checked independently. An answer is delivered directly. A change is built and tested in a sandbox and promoted to the target only after a person approves the result (gate G2); then it is checked. Every run is recorded; problems become improvement candidates that the harness owner reviews in batches (gate G3). At any point the person can cancel, and the work goes to a person when it is out of scope, information is missing or a budget is spent.
 
 ## Two paths
 
@@ -13,7 +13,7 @@ A request comes in. The main agent asks questions until it understands the reque
 | Path | What it is | Example | G1: approve plan | G2: approve result |
 |---|---|---|---|---|
 | Answer path | The run only produces information: an answer, an analysis or a draft. Nothing in Snowflake or any other system changes | "Which roles can read the SALES schema?" | The plan is shown; the agent continues unless the person stops it. **[use case]** can make it mandatory | None |
-| Change path | The run changes something: data, Snowflake objects, another system, or a message sent outside. Changes are prepared first and applied only after G2 | "Grant ANALYST read on the SALES schema" | Mandatory | Mandatory |
+| Change path | The run changes something: data, Snowflake objects, another system, or a message sent outside. Changes are built and tested in a sandbox first and promoted to the target only after G2 | "Grant ANALYST read on the SALES schema" | Mandatory | Mandatory |
 
 ## Diagram
 
@@ -29,7 +29,7 @@ flowchart LR
   S3 --> S4[4 Verify]
   S4 -->|checks fail, within budget| S3
   S3 -->|plan no longer works| G1
-  S4 -->|answer path| S5[5 Act and deliver]
+  S4 -->|answer path| S5[5 Deliver or promote]
   S4 -->|change path| G2{{G2 Approve result}}
   G2 -->|approved| S5
   G2 -->|rejected or sent back| S2
@@ -45,10 +45,10 @@ flowchart LR
 | 1 | Clarify | Main agent, with the person | Reads the request and asks questions, one at a time, until the brief checklist is complete: goal, inputs, boundaries, done-when, path | Answers to the checklist | The checklist is complete, or the person says enough | Out of scope or still unclear: hand to a person |
 | 2 | Brief and plan | Main agent | Writes the brief and the plan (task table below): tasks, agent and skill per task, dependencies, waves, done-when and budget per task | Brief and plan | Every task has an agent, a skill, its dependencies, a done-when and a budget | None |
 | G1 | Approve plan | Requester or named approver | The person reviews the brief and plan, discusses them, asks for changes and approves | Approved plan, with name and time | The plan is approved | Changes: back to 2; new information needed: back to 1 |
-| 3 | Execute | Subagents | Tasks run in waves: every task whose dependencies are done runs, in parallel with the others in its wave. Each subagent works through its task loop and collects evidence. On the change path, changes are only prepared (scripts, diffs, drafts), never applied | Task results, evidence, run log | Every task's checks pass, or a budget is spent | Budget spent: hand to a person with what was tried. Plan no longer works: back to G1 |
+| 3 | Execute | Subagents | Tasks run in waves: every task whose dependencies are done runs, in parallel with the others in its wave. Each subagent works through its task loop and collects evidence. On the change path, changes are built, run and tested only in a sandbox (a dev schema or a clone), never in the target | Task results, evidence, run log | Every task's checks pass, or a budget is spent | Budget spent: hand to a person with what was tried. Plan no longer works: back to G1 |
 | 4 | Verify | Checks and a reviewer agent | Automated checks run; an independent, read-only reviewer checks the results, evidence and run log; the review bundle is built | Review bundle | All checks pass and there are no blocking findings | Fails within budget: back to 3; repeated failure: hand to a person |
-| G2 | Approve result | Named approver | Change path only: the approver reads the review bundle and approves, rejects or sends back | Decision, with name and time | A decision is recorded | Rejected or sent back: back to 2 with the reason |
-| 5 | Act and deliver | Main agent or a subagent | Answer path: deliver the answer. Change path: apply the approved change, then check it took effect | Delivered answer, or applied change with a post-check | The requester has the result; a change is confirmed by its post-check | Post-check fails: stop, report, hand to a person |
+| G2 | Approve result | Named approver | Change path only: the approver reads the review bundle and approves promotion to the target, rejects or sends back | Decision, with name and time | A decision is recorded | Rejected or sent back: back to 2 with the reason |
+| 5 | Deliver or promote | Main agent or a subagent | Answer path: deliver the answer. Change path: promote the approved change to the target with the promote tool, which checks the G2 approval, then check it took effect | Delivered answer, or promoted change with a post-check | The requester has the result; a change is confirmed by its post-check | Post-check fails: stop, report, hand to a person |
 | 6 | Record | Harness | Saves the run record: request, brief, plan, run log, evidence, decisions, result, feedback. Problems become improvement candidates | Run record | The record is complete | Feeds the improvement loop |
 
 ## The three gates
@@ -56,7 +56,7 @@ flowchart LR
 | Gate | When | Who decides | Rule |
 |---|---|---|---|
 | G1: Approve plan | After the brief and plan are presented | Requester or named approver | Mandatory on the change path. On the answer path the plan is shown and the agent continues unless stopped, unless the use case makes it mandatory |
-| G2: Approve result | After verification, before anything changes | Named approver | Mandatory on the change path |
+| G2: Approve result | After verification, before anything reaches the target | Named approver | Mandatory on the change path |
 | G3: Promote harness change | In the improvement loop, outside the run, reviewed in batches (for example weekly) | Harness owner | A change to the harness (instructions, skills, tools) is promoted only after it is tested against the evaluation set. Not every run produces one |
 
 ## Run register (all stages)
@@ -150,7 +150,7 @@ Snowflake's own `SNOWFLAKE.LOCAL.AI_OBSERVABILITY_EVENTS` is read, never copied,
 
 - **One Run ID per run.** It is given at stage 0 and kept to the end, across sessions; every plan, log row and gate decision carries it.
 - **Cancel at any time.** The person can cancel at a gate or during a run; agents stop at the next safe point and record where they were.
-- **Prepare before G2, apply after.** On the change path nothing is applied before G2, so a cancelled or rejected run never leaves anything half-changed.
+- **Sandbox before G2, promote after.** On the change path work runs only in the sandbox and nothing reaches the target before G2, so a cancelled or rejected run leaves the target untouched. Promotion goes only through the promote tool, which checks the G2 approval and that the script is the approved one.
 - **Re-approve a changed plan.** If the plan has to change materially during execution, the run goes back to G1.
 - **Stop and hand over** when the request is out of scope, information is missing, a budget is spent or a check fails repeatedly. The hand-over says what was done, what is missing and what the agent suggests.
 - **No self-approval.** An agent never approves its own work; the reviewer is independent of the agents that did the work.
@@ -165,9 +165,6 @@ Snowflake's own `SNOWFLAKE.LOCAL.AI_OBSERVABILITY_EVENTS` is read, never copied,
 - Budgets per task (time, tokens, attempts)
 - Where the result is delivered (CoWork answer, table, file, other system)
 
-## To check in step 3
+## Open questions
 
-- Can CoWork run subagents in parallel?
-- How much of the run log does CoWork record by itself? Do subagent calls appear in the parent trace?
-- How long are agent traces kept, can CoWork link to a thread, and can the read role get MONITOR on the agents?
-- Does CoWork support an approval step before an agent changes something (G2)?
+The questions about CoWork (parallel subagents, how much it records, approvals) moved to step 3; see the sandbox tests in `docs/architecture.md`.

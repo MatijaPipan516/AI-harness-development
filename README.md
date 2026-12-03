@@ -31,7 +31,7 @@ Agreed and settled on 1 December 2026.
 | Folder | What it holds | Deployed to Snowflake? |
 |---|---|---|
 | `docs/` | The design of this harness: process map, architecture, loops, gates, state, operations | No |
-| `snowflake/` | Everything that is deployed to Snowflake: setup, agents, profiles, skills, tools, evaluations, deploy scripts | Yes |
+| `snowflake/` | Everything that is deployed to Snowflake: `setup/` and `deploy/`, the base harness in `base/` (same in every deployment) and use-case packs in `use-cases/<name>/` | Yes |
 | `harness-kit/` | The reusable part: one guide per harness step, blank templates, and the skill or plugin we package at the end | No |
 
 Each folder has a README that says what belongs in it.
@@ -42,16 +42,18 @@ Each folder has a README that says what belongs in it.
 |---|---|---|
 | 1. Charter | Charter | `README.md` (this file) |
 | 2. Process map | Process diagram and stage table | `docs/process-map.md` |
-| 3. Architecture | Agent register and diagram | `docs/architecture.md`, `snowflake/profiles/` |
-| 4. Agent specifications | One specification per agent | `snowflake/agents/<agent>/spec.yaml` |
-| 5. Skills | One SKILL.md per skill | `snowflake/skills/<skill>/SKILL.md` |
-| 6. Tools and access | Tool register, access roles | `snowflake/tools/`, `snowflake/setup/` |
+| 3. Architecture | Agent register and diagram | `docs/architecture.md`, `snowflake/base/profiles/` |
+| 4. Agent specifications | One specification per agent | `snowflake/base/profiles/lead.yaml`, `snowflake/base/agents/<agent>.yaml` |
+| 5. Skills | One SKILL.md per skill | `snowflake/base/skills/<skill>/SKILL.md` |
+| 6. Tools and access | Tool register, access roles | `snowflake/base/tools/`, `snowflake/setup/` |
 | 7. Loops and stop conditions | Loop table per agent | `docs/loops-and-stops.md` |
 | 8. Gates and triggers | Gate and trigger table | `docs/gates-and-triggers.md` |
 | 9. State, memory and evidence | Log, memory and review bundle formats | `docs/state-and-evidence.md` |
-| 10. Checks and evaluations | Test cases, evaluation set | `snowflake/evals/` |
+| 10. Checks and evaluations | Test cases, evaluation set | `snowflake/base/evals/` |
 | 11. Deploy and version | Deploy order and scripts | `snowflake/deploy/` |
 | 12. Operate and improve | Review routine, promotion rules | `docs/operations.md` |
+
+Use-case files go into `snowflake/use-cases/<name>/` with the same subfolders as `base/`.
 
 When a step is finished here, its generic version goes into `harness-kit/`: a guide in `method/` and a blank template in `templates/`.
 
