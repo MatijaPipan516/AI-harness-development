@@ -30,4 +30,4 @@ sql_statement_permissions:
   - Commit: True
   - Rollback: True
   - Transaction: True
-  - Unknown: False
+  - Unknown: True
